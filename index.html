@@ -450,7 +450,7 @@ const ringP=(R0,c,g=5.2,m)=>Array.from({length:Math.round(TAU*R0/g)},(_,i,q)=>{c
 function trace(D,g=4.6){const o=[];for(const s of D.match(/M[^M]+/g)){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',s);const L=e.getTotalLength(),n=Math.max(1,Math.round(L/g));for(let i=0;i<=n;i++){const p=e.getPointAtLength(L*i/n);o.push([p.x,p.y])}}return o}
 const symP={},isFig=k=>!!(SYM[k]||GEN[k]);function sym(k){if(symP[k])return symP[k];if(GEN[k])return symP[k]=GEN[k]();const o=[];for(const [c,D] of SYM[k])for(const p of trace(D))if(!(k==='co'&&c===RED&&Math.hypot(p[0],p[1])<37))o.push([p[0],p[1],c]);return symP[k]=o}
 // how each one lives: writes x, y and brightness into O
-const O=[0,0,1],turnBy=(x,y,a)=>{const c=Math.cos(a),n=Math.sin(a);O[0]=x*c-y*n;O[1]=x*n+y*c},dragon=q=>[122*Math.cos(q)+8*Math.sin(q*3),60*Math.sin(2*q)],
+const O=[0,0,1],turnBy=(x,y,a)=>{const c=Math.cos(a),n=Math.sin(a);O[0]=x*c-y*n;O[1]=x*n+y*c},dragon=q=>{const u=(q+1.927)/2.5;return [-142+222*u-16*Math.sin(u*11),12-32*Math.sin(u*8.2-1.2)*(1.1-.3*u)-10*u]},
 MOVE={
   tre(p,t){const h=(100-p[1])/200;O[0]=p[0]+Math.sin(t*1.7+p[1]*.012)*15*h*h;O[1]=p[1]+Math.sin(t*5+p[0])*1.2*h},
   co(p,t){const u=(p[0]+91)/180;O[0]=p[0];O[1]=p[1]+(p[2]===STONE?0:Math.sin(p[0]*.045-t*5)*8*u)},
@@ -510,6 +510,8 @@ Object.assign(MOVE,{
   dem(p,t){const n=Math.min(4,t/COUNT|0),f=t/COUNT-n;if(p[3]==='r'){O[0]=p[0];O[1]=p[1];O[2]=p[4]<=Math.min(1,f)?1:.3;return}if(p[3]!==n){O[2]=0;return}const k=.96+.34*Math.exp(-f*9);O[0]=p[0]*k;O[1]=p[1]*k}
 });
 const COUNT=120/112;Object.assign(FLIFE,{tau:5.2,nha:4.8,doan:4.8,canh:5,neu:4.6,lixi:4.8,lan:4.8,dentroi:5.4,dem:5.3});
+// real picture shells: the stars fly out from the break, hold the drawing for about two seconds while they sink, then gutter out one by one
+const POSE={rong:2.35,phuong:.1,cachep:1.95,sen:3,trong:0,lac:.45,tre:0,co:.3,chua:0,thuyen:2,den:0,phao:0,dongho:3,de:.2,buom:.87,non:0,banh:3,cau:.4,tau:1.3,nha:1.5,doan:1.2,canh:3.2,neu:.6,lixi:3.1,lan:.55,dentroi:2.2},LATE={rong:p=>p[3]===1?1.12:Math.max(.01,1.1-p[0]*1.02),canh:p=>Array.isArray(p[3])?.18+(p[3][2]-.35)*.5:0,dentroi:p=>p[3]?p[3]*.13:0,lixi:p=>p[3]==='k'?.5+p[1]*.06:0};
 const AUTO=['peony','peony','pistil','dahlia','chrys','kamuro','willow','palm','ring','ghost','cross','strobe','crackle','twice','senrin','senrin','cwave','galaxy','tiers','dandy','atom','spider','horse'];
 function Sky(cv,rf,wl,sm,lit,tx){
   const x=cv.getContext('2d'),q=rf.getContext('2d'),s=sm&&sm.getContext('2d'),S={W:0,H:0,q:1};let P=[],K=[],later=[],J=[],F=[],d=1,rh=0,T=0,fade=0,dirty=false,odd=0,E=0,litV=0,EC=AMB,shown=null,H=[];const LN=new Map(),tiny=document.createElement('canvas'),tc=tiny.getContext('2d');
@@ -551,19 +553,21 @@ function Sky(cv,rf,wl,sm,lit,tx){
     else if(type==='horse')ball(X,Y,n(80),120*z,()=>({c:'#ffe0a0',c2:ORG,k:2,l:R(2.6,3.4),w:2.9,g:135,em:1,ec:GOLD}),.3);
     else if(type==='tourb'){for(let i=0;i<4;i++){const a=i/4*TAU+.4;add(X,Y,Math.cos(a)*170*z,Math.sin(a)*90*z,{c:'#fff1c4',l:2.6,k:1.3,g:6,w:3.4,tb:i%2?1:-1,tc:i%2?c:AMB,f:1})}}
     else if(type==='mini')ball(X,Y,n(50),82*z,()=>({c,c2,l:1.6,w:2.9}));
-    else if(isFig(type)){const e=S.W<700?.84:1,k=1.42*z*(o.duo&&S.W<700?.56:1)*(type==='rong'?1.12:1),L=sym(type).filter(()=>Math.random()<e*(power<.7?.8:1));const wide={rong:168,cachep:165,tau:134,nha:130,lan:118,canh:116}[type]||112;H.push({k:type,x:X,y:Y,r:Math.min(k,Math.max(.5,Math.min(Math.min(X,S.W-X)/wide,Y/({rong:92,cachep:100,nha:112,neu:117,lixi:98,lan:112,dentroi:118,doan:106,canh:105,tau:94}[type]||60)))),t:0,L,q:new Float32Array(L.length*2).fill(NaN),e:L.map(p=>type==='phao'?1+(96-p[1])/200*3.2+R(0,.12):(o.L||Math.min(o.l||9,FLIFE[type]||3.5))+R(0,o.l?.6:.85))})}
+    else if(isFig(type)){const e=S.W<700?.84:1,k=1.42*z*(o.duo&&S.W<700?.56:1)*(type==='rong'?1.12:1),L=sym(type).filter(()=>Math.random()<e*(power<.7?.8:1));const wide={rong:174,cachep:165,tau:134,nha:130,lan:118,canh:116}[type]||112;const mv=MOVE[type],n=o.n||0,pt=type==='dem'?(n+.97)*COUNT:POSE[type]??1,rot=o.rot??R(-.06,.06),cs=Math.cos(rot),sn=Math.sin(rot),life=o.L||o.l||(type==='dem'?.98:2.15),late=LATE[type],A=[];for(const p of L){O[2]=1;if(mv)mv(p,pt);else{O[0]=p[0];O[1]=p[1]}if(!O[2])continue;const d=late?late(p):0;A.push([(O[0]*cs-O[1]*sn)*R(.985,1.015),(O[0]*sn+O[1]*cs)*R(.985,1.015),p[2],O[2]<1?.4:1,d,type==='phao'?.55+(96-p[1])/200*1.55+R(0,.1):d+life*R(.8,1.14),R(3.4,8.5)])}
+      H.push({k:type,x:X,y:Y,r:Math.min(k,Math.max(.5,Math.min(Math.min(X,S.W-X)/wide,Y/({rong:92,cachep:100,nha:112,neu:117,lixi:98,lan:112,dentroi:118,doan:106,canh:105,tau:94}[type]||60)))),t:0,L:A,q:new Float32Array(A.length*2).fill(NaN),e:A.map(p=>p[5])});
+      if(type==='dem'&&o.n==null)for(let i=1;i<5;i++)later.push({t:COUNT*i,f:()=>S.burst(X,Y,'dem',{...o,n:i})})}
     else if(type==='heart')outline(X,Y,heart,n(130),118*z,[RED,PINK]);
     else if(type==='mai')outline(X,Y,petal5,n(130),128*z,o.pink?[PINK,SILV]:['#ffcf33','#ff8f2e']);
     else if(type==='star')outline(X,Y,star5,n(130),135*z,[GOLD,RED]);
     else if(type==='text')S.write(o.text,X,Y,o)};
   // writing: a shell opens, its stars fly out to the letters, the letters glow, a light runs across, then they fall as glitter
   const g=tx&&tx.getContext('2d');let inked=false;let M=null;
-  S.write=(str,X,Y,o={})=>{if(!g)return;if(M)for(let n=0;n<5;n++)drop(M,n);const m=M=letters(str,S.W,S.H);m.t=0;m.dead=0;m.W=S.W;m.x=S.W/2;m.y=Math.max(m.h/2+S.H*.02+58,Math.min(S.H*.6-m.h/2,Y));m.hold=o.hold||3.6+Math.min(3,str.length*.06);m.i=0;m.tw=0;
+  S.write=(str,X,Y,o={})=>{if(!g)return;if(M)for(let n=0;n<5;n++)drop(M,n);const m=M=letters(str,S.W,S.H);m.t=0;m.dead=0;m.W=S.W;m.x=S.W/2;m.y=Math.max(m.h/2+S.H*.02+58,Math.min(S.H*.6-m.h/2,Y));m.hold=o.hold||2.5+Math.min(2.6,str.length*.055);m.i=0;m.tw=0;
     const e=Math.min(1,(S.W<700?420:800)*power/m.p.length);for(const [a,b] of m.p)if(Math.random()<e){const k=R(3.4,4.4);add(X,Y,(m.x+a-X)*k*1.02,(m.y+b-Y)*k*1.02,{c:pick([AMB,GOLD,'#ffe9b0',PINK]),k,g:0,l:R(.85,1.25),w:2.2,f:1})}};
   const ember=(m,q,o)=>add(m.x+q[0],m.y+q[1],R(-9,9),R(-6,16),{c:pick([AMB,GOLD,ORG,'#ffe9b0']),c2:ORG,k:.9,g:R(34,70),l:R(.6,1.5),w:1.5,tw:1,f:1,...o});
   const drop=(m,n)=>{if(m.dead&1<<n)return;m.dead|=1<<n;const L=m.gp[n],e=Math.min(1,(S.W<700?90:170)*power/L.length);for(const q of L)if(Math.random()<e)ember(m,q,{k:.7,g:R(45,95),l:R(.9,2.1),w:1.8,vx:R(-20,20)})};
   const script=dt=>{if(!M)return;const m=M,w=m.c.width/m.d,h=m.c.height/m.d,z=1+.012*m.t;m.t+=dt;const e=tx.width/S.W;g.setTransform(e,0,0,e,0,0);g.globalCompositeOperation='lighter';
-    let live=0;m.l.forEach((c,n)=>{const [v,o,v2]=m.f[n],a0=(m.t-.35-n*.07)/.4,a1=(m.t-m.hold-.8-n*.2)/.5;if(a1>=1)return;live=1;if(a1>0)drop(m,n);const al=Math.max(0,Math.min(1,a0))*(a1>0?1-a1:1)*(.8+.13*Math.sin(m.t*v+o)+.07*Math.sin(m.t*v2+o*3));if(al<=0)return;g.globalAlpha=al;const sag=Math.max(0,m.t-1.2)*1.3+(a1>0?a1*16:0);g.drawImage(c,m.x-w*z/2,m.y-h*z/2+sag,w*z,h*z)});g.globalAlpha=1;
+    let live=0;m.l.forEach((c,n)=>{const [v,o,v2]=m.f[n],a0=(m.t-.35-n*.07)/.4,a1=(m.t-m.hold-.8-n*.2)/.5;if(a1>=1)return;live=1;if(a1>0)drop(m,n);const al=Math.max(0,Math.min(1,a0))*(a1>0?1-a1:1)*(.8+.13*Math.sin(m.t*v+o)+.07*Math.sin(m.t*v2+o*3));if(al<=0)return;g.globalAlpha=al;const sag=Math.max(0,m.t-.8)**1.5*5+(a1>0?a1*16:0);g.drawImage(c,m.x-w*z/2,m.y-h*z/2+sag,w*z,h*z)});g.globalAlpha=1;
     if(!live){M=null;return}
     if(m.t>.6&&m.t<m.hold+.8){m.i+=dt*(S.W<700?70:150)*power;while(m.i>1){m.i--;ember(m,pick(m.p))}}};
   // effects fired from the water: a fan of comets, a mine, a waterfall
@@ -581,11 +585,18 @@ function Sky(cv,rf,wl,sm,lit,tx){
       F=F.filter(f=>{f.a+=dt/.34;if(f.a>=1)return false;if(!s){const r=f.z*(.5+f.a*.6);x.globalAlpha=.3*(1-f.a)**2;x.drawImage(glow(f.c),f.x-r,f.y-r,r*2,r*2)}return true});
       const seg=(c,b,w,x0,y0,x1,y1)=>{const k=c+b+(w>3?'w':w>2?'m':'s');let L=LN.get(k);if(!L)LN.set(k,L=[c,(b+1)/5,w]);L.push(x0,y0,x1,y1)};
       K=K.filter(r=>{r.t+=dt/r.T;const e=1-(1-Math.min(r.t,1))**2.2,X=r.x0+(r.tx-r.x0)*e+Math.sin(r.t*20+r.w)*1.6,Y=r.y0+(r.ty-r.y0)*e;seg(r.c,4,2.6,r.px,r.py,X,Y);r.px=X;r.py=Y;if(!s){x.globalAlpha=.6;x.drawImage(glow(r.c),X-6,Y-6,12,12)}for(let i=0;i<2;i++)add(X,Y,R(-10,10),R(10,60),{c:r.c,l:R(.3,.8),w:1.2,g:50});if(r.t<1)return true;S.burst(r.tx,r.ty,r.type,r.o);return false});
-      if(H.length)H=H.filter(f=>{f.t+=dt;const op=1-Math.exp(-f.t*4.4),mv=MOVE[f.k],L=f.L;let live=0;const u=g||x,B=new Map();u.lineCap='round';u.globalCompositeOperation=g?'source-over':'destination-out';if(!g&&f.B){u.globalAlpha=.75;for(const l of f.B.values()){u.lineWidth=5;u.beginPath();for(let i=2;i<l.length;i+=4){u.moveTo(l[i],l[i+1]);u.lineTo(l[i+2],l[i+3])}u.stroke()}}u.globalCompositeOperation='source-over';f.B=B;for(let i=0;i<L.length;i++){if(f.e[i]<0)continue;const p=L[i];O[2]=1;if(mv)mv(p,f.t);else{O[0]=p[0];O[1]=p[1]}const X=f.x+O[0]*f.r*op,Y=f.y+O[1]*f.r*op;
-          if(f.t>f.e[i]){f.e[i]=-1;if(!O[2])continue;if(f.k==='phao'){if(Math.random()<.3){for(let j=0;j<3;j++)add(X,Y,R(-150,150),R(-150,150),{c:pick(['#ffffff',GOLD,RED]),l:R(.15,.45),k:3,w:2});if(Math.random()<.16)flash(X,Y,ORG,46,.12)}}else if(Math.random()<.55)add(X,Y,R(-16,16),R(-20,14),{c:p[2],c2:ORG,l:R(.6,1.5),k:.8,g:R(40,85),w:1.8,tw:1});continue}
-          if(!O[2]){live++;f.q[i*2]=NaN;continue}live++;const a=f.q[i*2],b=f.q[i*2+1];f.q[i*2]=X;f.q[i*2+1]=Y;if(Math.random()<.07)continue;const c=(f.t<.35||Math.random()<.05)&&O[2]===1?'#ffffff':p[2],k=c+(O[2]<1?'d':'');let l=B.get(k);if(!l)B.set(k,l=[c,O[2]<1?.3:1]);const vx=a===a&&dt?(a-X)/dt*.028:0,vy=a===a&&dt?(b-Y)/dt*.028:0,m=Math.min(1,9/(Math.hypot(vx,vy)+.01));l.push(X+vx*m,Y+vy*m,X,Y+.4)}
-        const wd=S.W<700?2.4:3.6;for(const l of B.values()){u.strokeStyle=l[0];u.beginPath();for(let i=2;i<l.length;i+=4){u.moveTo(l[i],l[i+1]);u.lineTo(l[i+2],l[i+3])}if(g&&power>.5){u.globalAlpha=l[1]*.2;u.lineWidth=wd*2.7;u.stroke()}u.globalAlpha=l[1];u.lineWidth=wd;u.stroke()}u.globalAlpha=1;x.globalCompositeOperation='lighter';
-        if(L.length&&f.t>.5)for(let n=dt*(f.k==='rong'?130:60)*power;n>0;n--)if(Math.random()<n){const i=Math.random()*L.length|0;if(f.e[i]>0&&f.q[i*2]===f.q[i*2])add(f.q[i*2],f.q[i*2+1],R(-8,8),R(-4,14),{c:L[i][2],c2:ORG,l:R(.5,1.2),k:.9,g:R(30,64),w:1.4,tw:1})}
+      if(H.length)H=H.filter(f=>{f.t+=dt;const L=f.L,sk=S.H/720*10;let live=0;const u=g||x,B=new Map();u.lineCap='round';if(!g&&f.B){u.globalCompositeOperation='destination-out';u.globalAlpha=.75;for(const l of f.B.values()){u.lineWidth=5;u.beginPath();for(let i=3;i<l.length;i+=4){u.moveTo(l[i],l[i+1]);u.lineTo(l[i+2],l[i+3])}u.stroke()}}u.globalCompositeOperation='source-over';f.B=B;for(let i=0;i<L.length;i++){if(f.e[i]<0)continue;live++;const p=L[i],s=f.t-p[4];if(s<0)continue;
+          // drag stops the stars almost at once; after that they only spread a little and sink
+          const op=(p[4]?1:1-Math.exp(-s*p[6]))+.03*s,X=f.x+p[0]*f.r*op,Y=f.y+p[1]*f.r*op+sk*s**1.75,a=f.q[i*2],b=f.q[i*2+1];
+          if(f.t>f.e[i]){f.e[i]=-1;if(f.k==='phao'){if(Math.random()<.4){for(let j=0;j<3;j++)add(X,Y,R(-150,150),R(-150,150),{c:pick(['#ffffff',GOLD,RED]),l:R(.15,.45),k:3,w:2});if(Math.random()<.2)flash(X,Y,ORG,46,.12)}}else if(Math.random()<.6)add(X,Y,R(-14,14)+p[0]*.06,R(6,34),{c:p[2],c2:ORG,l:R(.5,1.5),k:.7,g:R(50,95),w:1.8,tw:1});continue}
+          if(p[4]&&a!==a&&Math.random()<.2){F.length<60&&F.push({x:X,y:Y,c:p[2],z:30,a:.15});for(let j=0;j<2;j++)add(X,Y,R(-60,60),R(-60,60),{c:p[2],l:R(.2,.5),k:3,w:1.6})}
+          f.q[i*2]=X;f.q[i*2+1]=Y;const lf=f.e[i]-f.t,hot=s<.1;if(!p[4]&&s<1){const o2=1-Math.exp(-Math.max(0,s-.16)*p[6]),d2=op-o2;if(d2>.02){const w=s<.3?AMB:p[2],k2=w+'t'+(d2>.3?1:0);let l=B.get(k2);if(!l)B.set(k2,l=[w,d2>.3?.5:.28,1]);l.push(f.x+p[0]*f.r*o2,f.y+p[1]*f.r*o2,X,Y)}}if(Math.random()<(lf<(f.k==='dem'?.2:.55)?.5-lf*.5:.06))continue;
+          const c=hot||Math.random()<.04?'#ffffff':p[2],al=p[3]*(lf<.5&&f.k!=='dem'?.35+lf*1.3:1),lv=al>.8?1:al>.55?.68:.38,k=c+lv;let l=B.get(k);if(!l)B.set(k,l=[c,lv,0]);
+          l.push(X,Y-Math.min(5,s*2.2),X,Y+.4);
+          if(s<.5&&!p[4]&&Math.random()<dt*2.2*power)add(X,Y,R(-8,8),R(0,14),{c:p[2],c2:ORG,l:R(.35,.9),k:1,g:40,w:1.3,tw:1})}
+        const wd=S.W<700?2.4:3.6;for(const l of B.values()){u.strokeStyle=l[0];u.beginPath();for(let i=3;i<l.length;i+=4){u.moveTo(l[i],l[i+1]);u.lineTo(l[i+2],l[i+3])}if(g&&power>.5&&!l[2]){u.globalAlpha=l[1]*.2;u.lineWidth=wd*2.7;u.stroke()}u.globalAlpha=l[1];u.lineWidth=l[2]?wd*.36:wd;u.stroke()}u.globalAlpha=1;x.globalCompositeOperation='lighter';
+        // every star sheds a thin trail of embers
+        if(L.length&&f.t>.4)for(let n=dt*110*power;n>0;n--)if(Math.random()<n){const i=Math.random()*L.length|0;if(f.e[i]>0&&f.q[i*2]===f.q[i*2])add(f.q[i*2],f.q[i*2+1],R(-6,6),R(4,20),{c:L[i][2],c2:ORG,l:R(.4,1.1),k:.8,g:R(40,80),w:1.4,tw:1})}
         return live>0});
       const N=P.length;for(let i=0;i<N;i++){const p=P[i];p.a+=dt;const u=1-p.a/p.l;if(u<=0){if(p.sn){for(let j=0;j<9;j++){const a=j/9*TAU+i;add(p.x,p.y,Math.cos(a)*R(48,66),Math.sin(a)*R(48,66),{c:p.sn,l:R(.6,.85),w:2.5,k:2.6,g:16})}F.length<50&&F.push({x:p.x,y:p.y,c:p.sn,z:26,a:.2})}if(p.df)add(p.x,p.y,R(-12,12),R(-8,8),{c:p.df,c2:AMB,l:R(1.3,2.1),w:2.4,k:1.5,g:15,tw:1});if(p.cr)for(let j=0;j<3;j++)add(p.x,p.y,R(-90,90),R(-90,90),{c:'#ffffff',l:R(.08,.3),w:2,k:3});if(p.sp)for(let j=0;j<4;j++){const a=j*Math.PI/2+.6;add(p.x,p.y,Math.cos(a)*150,Math.sin(a)*150,{c:p.sp,l:.95,w:2.6,k:2,em:.25,ec:p.sp})}continue}
         const ox=p.x,oy=p.y,e=Math.exp(-p.k*dt);if(p.tu){const a=p.tu*dt,cs=Math.cos(a),sn=Math.sin(a),v=p.vx;p.vx=v*cs-p.vy*sn;p.vy=v*sn+p.vy*cs}p.vx*=e;p.vy=p.vy*e+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -931,8 +942,11 @@ async function startShow(name){const me=++run2,b=60/112,q=[],FLY=.95,wide=SS.W>7
   at=(bar,beat,x,y,k,o={})=>{const f=o.fly||FLY;ev(bar,beat,()=>SS.shoot(x*SS.W,y*SS.H,k,{fly:f,...o}),f)},gr=(bar,beat,k,u,o)=>ev(bar,beat,()=>SS.ground(k,u,o)),
   pair=(bar,beat,x,y,k,o={})=>{at(bar,beat,x,y,k,{...o,duo:1,from:x+.06});at(bar,beat,1-x,y,k,{...o,duo:1,mute:1,from:1-x-.06})},say=(bar,beat,t,y,hold)=>ev(bar,beat,()=>sayName(t,y,{hold}),FLY),
   chap=(i,a,z)=>{ci=i;marks[i]=[a*4*b,z*4*b];ev(a,0,()=>sfx('trong-lan',.42))},word=(bar,beat,t,l,ms=5300)=>{const n=ci;ev(bar,beat,()=>tell(`Chương ${n+1} · ${TALE[n]}`,t,l,ms))},
-  // a picture and its line of the story; small shells dress the edges
-  pic=(bar,beat,k,t,l,o={})=>{at(bar,beat,wide?o.x||.5:.5,wide?.29:.27,k,{size:wide?1.14:1.34,L:4.2,...o});word(bar,beat+.4,t,l,o.ms)},
+  // a picture and its line of the story. A picture shell burns for two seconds, so each one is a salvo: the big one, then its echoes. [beats later, x, y, size]
+  ECHO=wide?[[0,.5,.28,1.14],[5,.29,.33,.8],[5.25,.71,.33,.8]]:[[0,.5,.27,1.34],[5,.5,.24,1.18]],TWICE=wide?[[0,.5,.28,1.14],[5,.5,.27,1.14]]:[[0,.5,.27,1.34],[5,.5,.27,1.34]],
+  RUN=wide?[[0,.2,.31,.8],[2.5,.5,.26,1],[5,.8,.31,.8]]:[[0,.42,.17,1],[2.5,.5,.3,1],[5,.58,.43,1]],BIRD=wide?RUN:[[0,.4,.18,.8],[2.5,.6,.41,.8],[5.5,.5,.24,1.1]],LEAP=wide?[[0,.22,.38,.75],[2,.5,.2,1],[4,.78,.38,.75]]:[[0,.36,.42,.85],[2.5,.5,.22,1.05],[5.5,.64,.42,.85]],
+  RISE=wide?[[0,.5,.34,1],[3,.24,.27,.75],[5,.76,.24,.75]]:[[0,.5,.33,1.25],[4,.5,.23,1.2]],SKY=wide?[[0,.5,.3,1],[2,.22,.24,.62],[3,.78,.34,.62],[5,.36,.36,.55],[6,.66,.2,.55]]:[[0,.5,.24,1.1],[2.5,.36,.38,.8],[4.5,.64,.2,.8]],
+  pic=(bar,beat,k,t,l,o={})=>{(o.seq||ECHO).forEach(([d,x,y,z],i)=>at(bar,beat+d,x,y,k,{size:z,mute:i===2&&d%1>0,...(o.each?o.each(i):{}),...(o.L?{L:o.L}:{})}));word(bar,beat+.4,t,l,o.ms)},
   side=(bar,beat,k,o={})=>pair(bar,beat,wide?.13:.14,wide?.36:.45,k,{size:wide?.72:.5,...o}),
   // a line of fire running along the shore
   run=(bar,beat,k,n,step,h,o={})=>{for(let i=0;i<n;i++){const u=(i+.5)/n;gr(bar,beat+i*step,k,o.back?1-u:u,{hue:h,mute:i%3>0,...o})}},
@@ -940,47 +954,47 @@ async function startShow(name){const me=++run2,b=60/112,q=[],FLY=.95,wide=SS.W>7
 
   // I. Calling the spring: gold on black, one drum, then the whole sky answers
   chap(0,0,20);word(0,0,'Đường về nhà','Một câu chuyện Tết kể bằng pháo hoa',6400);for(let i=0;i<4;i++)gr(0,i,'fan',i%2?.82:.18,{n:3,spread:.5,hue:C.gold,mute:i>1});
-  if(name){say(1,1,name,.28,2.2);word(3,1,'Gửi tặng '+name,'Đêm nay bầu trời này là của bạn',4600)}else{at(1,1,.5,.26,'kamuro',{size:1.2});pair(2,1,.2,.3,'chrys',{hue:C.gold})}
-  gr(4,0,'fan',.5,{n:11,spread:1.9,hue:C.gold});pic(5,1,'trong','Tiếng trống gọi xuân','Trống đồng vang lên, mùa xuân thức dậy',{L:4.4});side(6,1,'chrys',{hue:C.gold});side(7,1,'ring',{hue:C.gold});
-  pic(8,2,'lac','Chim Lạc báo tin','Bay đi, nhắn người xa: sắp Tết rồi đấy');gr(10,2,'fan',.14,{n:7,spread:1,dir:1,hue:C.fire,mute:1});gr(10,2,'fan',.86,{n:7,spread:1,dir:-1,hue:C.fire,mute:1});
+  if(name){say(1,1,name,.28,1.9);word(3,1,'Gửi tặng '+name,'Đêm nay bầu trời này là của bạn',4600)}else{at(1,1,.5,.26,'kamuro',{size:1.2});pair(2,1,.2,.3,'chrys',{hue:C.gold})}
+  gr(4,0,'fan',.5,{n:11,spread:1.9,hue:C.gold});pic(5,1,'trong','Tiếng trống gọi xuân','Trống đồng vang lên, mùa xuân thức dậy');side(6,1,'chrys',{hue:C.gold});side(7,1,'ring',{hue:C.gold});
+  pic(8,2,'lac','Chim Lạc báo tin','Bay đi, nhắn người xa: sắp Tết rồi đấy',{seq:BIRD});gr(10,2,'fan',.14,{n:7,spread:1,dir:1,hue:C.fire,mute:1});gr(10,2,'fan',.86,{n:7,spread:1,dir:-1,hue:C.fire,mute:1});
   word(11.5,0,'Trăm hoa bừng nở','Nghe tin xuân, cả bầu trời thay áo mới',6000);
   ['red','gold','vio'].forEach((c,i)=>{const B=11.5+i;pair(B,0,.2+.04*i,.34-.03*i,['peony','pistil','ghost'][i],{hue:C[c]});at(B,2,.5,.24,['cwave','atom','dandy'][i],{hue:C[c],size:1.2})});
   for(let i=0;i<2;i++){const B=14.5+i,c=C[['jade','blue'][i]];at(B,0,.2+.3*i,.3,'peony',{hue:c});at(B,1,.8-.3*i,.24,'dahlia',{hue:c});at(B,2,.36+.26*i,.36,['tiers','senrin'][i],{hue:c,size:.9})}
-  pic(17,0,'buom','Bướm về vườn cũ','Hoa nở ở đâu, bướm tìm về ở đó',{l:3.6,L:0});gr(18,2,'mine',.2,{hue:C.pink});gr(18,3,'mine',.8,{hue:C.vio,mute:1});
+  pic(17,0,'buom','Bướm về vườn cũ','Hoa nở ở đâu, bướm tìm về ở đó',{seq:SKY});gr(18,2,'mine',.2,{hue:C.pink});gr(18,3,'mine',.8,{hue:C.vio,mute:1});
 
   // II. The road: everything travels from left to right
-  chap(1,20,38);run(20,0,'mine',8,.5,C.silver);pic(21,2,'tau','Chuyến tàu cuối năm','Toa nào cũng chật, mà ai cũng cười',{L:5.2,ms:5900});side(23,2,'spider',{hue:C.silver});
-  run(24.5,0,'fan',4,.5,C.blue,{n:3,spread:.5,dir:1});pic(25.5,2,'thuyen','Qua sông, qua biển','Đường xa mấy, thuyền rồi cũng về bến',{x:.52,L:4.4});side(27,2,'willow');
-  arch(28.5,2,'peony',5,.25,C.jade);word(30,.4,'Lũy tre đầu làng','Thấy bóng tre là biết sắp tới nhà');if(wide)pair(30,0,.22,.3,'tre',{L:4.6,size:1.1});else at(30,0,.5,.27,'tre',{L:4.6,size:1.34});at(31,2,.5,.22,'crackle',{hue:C.jade,size:wide?1:.55});
-  pic(33,2,'non','Mẹ đứng đợi','Dưới vành nón lá, mẹ ngóng ra ngõ từ sáng',{L:4.6});side(35,0,'heart',{size:wide?.7:.45});gr(36.5,0,'crown',.5);run(37,0,'mine',6,.25,C.gold,{back:1});
+  chap(1,20,38);run(20,0,'mine',8,.5,C.silver);pic(21,2,'tau','Chuyến tàu cuối năm','Toa nào cũng chật, mà ai cũng cười',{seq:RUN,ms:5900});side(23,2,'spider',{hue:C.silver});
+  run(24.5,0,'fan',4,.5,C.blue,{n:3,spread:.5,dir:1});pic(25.5,2,'thuyen','Qua sông, qua biển','Đường xa mấy, thuyền rồi cũng về bến');side(27,2,'willow');
+  arch(28.5,2,'peony',5,.25,C.jade);word(30,.4,'Lũy tre đầu làng','Thấy bóng tre là biết sắp tới nhà');for(const d of [0,5]){if(wide)pair(30,d,d?.36:.2,.3,'tre',{size:d?.95:1.1});else at(30,d,.5,.27,'tre',{size:1.34})}at(31,2,.5,.22,'crackle',{hue:C.jade,size:wide?1:.55});
+  pic(33,2,'non','Mẹ đứng đợi','Dưới vành nón lá, mẹ ngóng ra ngõ từ sáng',{seq:TWICE});side(35,0,'heart',{size:wide?.7:.45});gr(36.5,0,'crown',.5);run(37,0,'mine',6,.25,C.gold,{back:1});
 
   // III. Childhood: soft colours, water, slow pictures
-  chap(2,38,60);gr(38,0,'piano',.5);word(38,1,'Hồ nước ngày bé','Mỗi góc quê là một điều chưa từng quên',4300);pic(40,2,'sen','Đầm sen trước ngõ','Vẫn thơm như ngày mình còn nhỏ',{L:4.4});side(42,0,'ring',{hue:C.pink});
-  pic(43.5,2,'den','Đèn ông sao','Cả xóm rước đèn, hát vang dưới trăng',{x:.47,L:4.2});side(45,2,'star',{hue:C.gold});pic(47,2,'chua','Ngôi chùa nhỏ','Bà dắt tay đi lễ, xin một năm bình an',{x:.46,L:4.4});gr(49,2,'fan',.5,{n:9,spread:1.7,hue:C.blue,mute:1});
-  gr(50.5,0,'mine',.24,{hue:C.blue});gr(50.5,1,'mine',.76,{hue:C.blue,mute:1});pic(51.5,0,'cachep','Cá chép đưa ông Táo','Hai mươi ba tháng Chạp, cá chép hóa rồng về trời',{L:0});side(53,0,'horse');
-  arch(54,0,'senrin',4,.5,C.pink,{size:.7});pic(56,0,'neu','Dựng cây nêu','Tiễn điều cũ ra ngõ, đón điều lành vào nhà',{L:4.6});side(57.5,2,'cross',{hue:C.jade});gr(59,0,'fan',.14,{n:7,spread:1,dir:1,hue:C.jade,mute:1});gr(59,1,'fan',.86,{n:7,spread:1,dir:-1,hue:C.pink,mute:1});
+  chap(2,38,60);gr(38,0,'piano',.5);word(38,1,'Hồ nước ngày bé','Mỗi góc quê là một điều chưa từng quên',4300);pic(40,2,'sen','Đầm sen trước ngõ','Vẫn thơm như ngày mình còn nhỏ');side(42,0,'ring',{hue:C.pink});
+  pic(43.5,2,'den','Đèn ông sao','Cả xóm rước đèn, hát vang dưới trăng');side(45,2,'star',{hue:C.gold});pic(47,2,'chua','Ngôi chùa nhỏ','Bà dắt tay đi lễ, xin một năm bình an',{seq:TWICE});gr(49,2,'fan',.5,{n:9,spread:1.7,hue:C.blue,mute:1});
+  gr(50.5,0,'mine',.24,{hue:C.blue});gr(50.5,1,'mine',.76,{hue:C.blue,mute:1});pic(51.5,0,'cachep','Cá chép đưa ông Táo','Hai mươi ba tháng Chạp, cá chép hóa rồng về trời',{seq:LEAP,each:i=>({rot:[-.75,0,.75][i]})});side(53,0,'horse');
+  arch(54,0,'senrin',4,.5,C.pink,{size:.7});pic(56,0,'neu','Dựng cây nêu','Tiễn điều cũ ra ngõ, đón điều lành vào nhà');side(57.5,2,'cross',{hue:C.jade});gr(59,0,'fan',.14,{n:7,spread:1,dir:1,hue:C.jade,mute:1});gr(59,1,'fan',.86,{n:7,spread:1,dir:-1,hue:C.pink,mute:1});
 
   // IV. The last night of the year: everything turns warm, then goes quiet
-  chap(3,60,76);gr(60,0,'fall',.5,{t:6});pic(61,2,'nha','Mái nhà sáng đèn','Khói bếp bay lên. Tới nhà rồi!',{L:4.8});side(63,2,'kamuro',{size:wide?.6:.42});
-  pic(65,0,'banh','Nồi bánh chưng','Lá xanh gói nếp thơm, cả nhà thức canh lửa',{L:4.2});side(66,2,'chrys',{hue:C.fire});pic(68,2,'canh','Cành đào trước hiên','Nụ cuối cùng cũng kịp nở đêm nay',{L:4.6});side(70,2,'mai',{pink:1,size:wide?.7:.5});
-  pic(72,0,'doan','Đủ mặt cả nhà','Bữa cơm cuối năm, không thiếu một ai',{L:5.2,ms:6200});side(73,2,'heart',{size:wide?.7:.45});
+  chap(3,60,76);gr(60,0,'fall',.5,{t:6});pic(61,2,'nha','Mái nhà sáng đèn','Khói bếp bay lên. Tới nhà rồi!');side(63,2,'kamuro',{size:wide?.6:.42});
+  pic(65,0,'banh','Nồi bánh chưng','Lá xanh gói nếp thơm, cả nhà thức canh lửa');side(66,2,'chrys',{hue:C.fire});pic(68,2,'canh','Cành đào trước hiên','Nụ cuối cùng cũng kịp nở đêm nay',{seq:TWICE});side(70,2,'mai',{pink:1,size:wide?.7:.5});
+  pic(72,0,'doan','Đủ mặt cả nhà','Bữa cơm cuối năm, không thiếu một ai',{seq:TWICE,ms:6200});side(73,2,'heart',{size:wide?.7:.45});
 
   // V. Midnight
-  chap(4,76,98);at(76,.5,.5,wide?.29:.27,'dongho',{size:wide?1.14:1.34,L:2.7});word(76,.5,'Phút giao thừa','Cả nhà cùng đếm nào!',5200);
-  ev(77.5,0,()=>{SS.burst(SS.W/2,SS.H*(wide?.29:.27),'dem',{size:wide?1.14:1.34,L:COUNT*5-.05,mute:1})});for(let i=0;i<5;i++){ev(77.5,i*2,()=>sfx('trong-lan',.5+i*.09,1+i*.03));for(const u of [.08+i*.05,.92-i*.05])gr(77.5,i*2,'mine',u,{hue:C.gold,mute:1})}
+  chap(4,76,98);at(76,.5,.5,wide?.29:.27,'dongho',{size:wide?1.14:1.34,L:2.5});word(76,.5,'Phút giao thừa','Cả nhà cùng đếm nào!',5200);
+  for(let i=0;i<5;i++){at(77.5,i*2,.5,wide?.29:.27,'dem',{n:i,size:wide?1.14:1.34,rot:0,mute:i%2});ev(77.5,i*2,()=>sfx('trong-lan',.5+i*.09,1+i*.03));for(const u of [.08+i*.05,.92-i*.05])gr(77.5,i*2,'mine',u,{hue:C.gold,mute:1})}
   ev(80,0,()=>finale(.5));[.5,.2,.8,.05,.95].forEach((u,i)=>at(80,i*.12,u,[.2,.26,.26,.36,.36][i],'kamuro',{size:i<3?1.4:1.15,mute:i>2,fly:1.25}));for(const u of [.15,.85])gr(80,0,'fan',u,{n:11,spread:1.4,hue:C.gold,pow:1.05});gr(80,2,'fan',.5,{n:15,spread:2.3,hue:C.red,pow:1.05,mute:1});
-  say(81,2,'2027',.27,2);word(81,2,'Chúc mừng năm mới!','Đinh Mùi 2027 đã đến rồi',5200);arch(82,0,'peony',7,.25,C.red);arch(83,0,'peony',7,.25,C.gold,{back:1});pair(83,3,.13,.45,'mai',{size:wide?.8:.55});
-  pic(84.5,2,'phao','Tràng pháo đỏ','Đì đùng xua hết chuyện buồn năm cũ',{L:0,l:9,ms:5000});side(86,2,'crackle',{hue:C.red});gr(87.5,0,'fan',.5,{n:11,spread:2,hue:C.gold,mute:1});
-  pic(88,0,'rong','Rồng bay','Mưa thuận gió hòa, việc lớn việc nhỏ đều thông',{L:0,l:9});gr(90,0,'mine',.16,{hue:C.gold});gr(90,1,'mine',.84,{hue:C.red,mute:1});pic(91.5,0,'phuong','Phượng múa','Phượng về đậu mái nhà ai cũng ấm',{L:0,l:4.2});side(93,0,'galaxy',{hue:C.fire});
-  for(let i=0;i<5;i++)ev(94.5,i*2,()=>sfx('trong-lan',.38,1+.05*(i%2)));pic(94.5,2,'lan','Múa lân đầu ngõ','Tiếng trống rộn ràng, trẻ con chạy theo sau',{L:4.4,ms:5000});run(96.5,0,'mine',8,.5,C.red);
+  say(81,2,'2027',.27,1.7);word(81,2,'Chúc mừng năm mới!','Đinh Mùi 2027 đã đến rồi',5200);arch(82,0,'peony',7,.25,C.red);arch(83,0,'peony',7,.25,C.gold,{back:1});pair(83,3,.13,.45,'mai',{size:wide?.8:.55});
+  pic(84.5,2,'phao','Tràng pháo đỏ','Đì đùng xua hết chuyện buồn năm cũ',{seq:wide?[[0,.5,.27,1.14],[2,.3,.3,.9],[4,.7,.3,.9]]:[[0,.5,.27,1.34],[4,.5,.27,1.34]],ms:5000});side(86,2,'crackle',{hue:C.red});gr(87.5,0,'fan',.5,{n:11,spread:2,hue:C.gold,mute:1});
+  pic(88,0,'rong','Rồng bay','Mưa thuận gió hòa, việc lớn việc nhỏ đều thông',{seq:[[0,.5,wide?.3:.27,wide?1.2:1.34]],L:2.3});gr(90,0,'mine',.16,{hue:C.gold});gr(90,1,'mine',.84,{hue:C.red,mute:1});pic(91.5,0,'phuong','Phượng múa','Phượng về đậu mái nhà ai cũng ấm',{seq:TWICE});side(93,0,'galaxy',{hue:C.fire});
+  for(let i=0;i<5;i++)ev(94.5,i*2,()=>sfx('trong-lan',.38,1+.05*(i%2)));pic(94.5,2,'lan','Múa lân đầu ngõ','Tiếng trống rộn ràng, trẻ con chạy theo sau',{ms:5000});run(96.5,0,'mine',8,.5,C.red);
 
   // VI. The new spring, then the finale: thicker every bar, one breath of dark, gold from edge to edge
-  chap(5,98,120);gr(98,0,'crown',.5);pic(99,0,'lixi','Lì xì đầu năm','Ông bà thêm tuổi thọ, trẻ nhỏ thêm tiếng cười',{L:4.4,ms:5000});side(100,2,'pistil',{hue:C.red});pic(101.5,2,'de','Năm Mùi gõ cửa','Mang theo no ấm, thong thả và hiền hòa',{x:.52,l:4.4,L:4.4,ms:5000});side(103,2,'peony',{hue:C.pink});
-  pic(104.5,0,'lang','Sáng mùng Một','Thủ đô rực rỡ cờ hoa',{L:3.8,ms:4400});side(105.5,2,'star',{hue:C.gold});pic(107,0,'co','Tự hào Việt Nam','Trên mọi con phố, một màu cờ',{L:3.8,ms:4400});gr(108.5,0,'fan',.1,{n:8,spread:1.1,dir:1,hue:C.gold});gr(108.5,1,'fan',.9,{n:8,spread:1.1,dir:-1,hue:C.gold,mute:1});
-  pic(109.5,0,'cau','Dù ở nơi đâu','Khắp năm châu, người Việt cùng đón một mùa xuân',{l:4,ms:4800});pic(111.5,2,'dentroi','Thả một điều ước','Nhắm mắt lại, ước đi nào',{L:5,ms:5000});
+  chap(5,98,120);gr(98,0,'crown',.5);pic(99,0,'lixi','Lì xì đầu năm','Ông bà thêm tuổi thọ, trẻ nhỏ thêm tiếng cười',{ms:5000});side(100,2,'pistil',{hue:C.red});pic(101.5,2,'de','Năm Mùi gõ cửa','Mang theo no ấm, thong thả và hiền hòa',{ms:5000});side(103,2,'peony',{hue:C.pink});
+  pic(104.5,0,'lang','Sáng mùng Một','Thủ đô rực rỡ cờ hoa',{seq:TWICE,ms:4400});side(105.5,2,'star',{hue:C.gold});pic(107,0,'co','Tự hào Việt Nam','Trên mọi con phố, một màu cờ',{seq:TWICE,ms:4400});gr(108.5,0,'fan',.1,{n:8,spread:1.1,dir:1,hue:C.gold});gr(108.5,1,'fan',.9,{n:8,spread:1.1,dir:-1,hue:C.gold,mute:1});
+  pic(109.5,0,'cau','Dù ở nơi đâu','Khắp năm châu, người Việt cùng đón một mùa xuân',{ms:4800});pic(111.5,2,'dentroi','Thả một điều ước','Nhắm mắt lại, ước đi nào',{seq:RISE,ms:5000});
   ev(113.6,0,()=>finale(.5));for(let B=114;B<118;B++){const n=4+(B-112)*.8|0;for(let i=0;i<n;i++){const u=(i+.5)/n;at(B,i*4/n,B%2?1-u:u,R(.14,.4),pick(['peony','pistil','dahlia','crackle','cwave','senrin','ring','spider','galaxy','chrys']),{size:R(.8,1.05),mute:i%3===2})}gr(B,0,'fan',B%2?.15:.85,{n:7,spread:1,dir:B%2?1:-1,mute:1});if(B>114)gr(B,2,'mine',B%2?.65:.35,{mute:1})}
   gr(116,0,'crown',.5,{mute:1});gr(117,0,'fan',.5,{n:15,spread:2.3,hue:C.gold,pow:1.05});gr(117,2,'fall',.5,{t:6,mute:1});
-  [.5,.22,.78,.06,.94,.36,.64].forEach((u,i)=>at(118.5,i*.12,u,[.2,.26,.26,.36,.36,.16,.16][i],'kamuro',{size:i<3?1.4:1.15,mute:i>2,fly:1.25}));say(119,2,'Chúc mừng năm mới',.38,3.4);pair(120,0,.15,.15,'heart',{size:.7});word(119,3,'Về nhà là Tết',name?`Chúc ${name} và gia đình một năm bình an, sum vầy`:'Chúc bạn và gia đình một năm bình an, sum vầy',7600);
+  [.5,.22,.78,.06,.94,.36,.64].forEach((u,i)=>at(118.5,i*.12,u,[.2,.26,.26,.36,.36,.16,.16][i],'kamuro',{size:i<3?1.4:1.15,mute:i>2,fly:1.25}));say(119,2,'Chúc mừng năm mới',.38,2.9);pair(120,0,.15,.15,'heart',{size:.7});word(119,3,'Về nhà là Tết',name?`Chúc ${name} và gia đình một năm bình an, sum vầy`:'Chúc bạn và gia đình một năm bình an, sum vầy',7600);
   cue=[];SS.clear();setBars(TALE);sh.classList.add('play');hint();menu(false);
   if(on)await Promise.race([tune('ron'),new Promise(r=>setTimeout(r,3500))]);if(me!==run2||!sh.open)return;
   prog=q.sort((a,b)=>a[0]-b[0]);cue=prog.slice();clock=0;showOn=true;hint()}
