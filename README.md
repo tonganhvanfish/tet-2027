@@ -32,3 +32,9 @@ Các bản thu sau dùng theo giấy phép ghi công (CC BY), đã cắt, ghép 
 - [firework_explosion_fizz.wav by soundscalpel.com](https://freesound.org/s/110391/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 Hình drone người và vật (Thánh Gióng, trâu, dê, cá voi, cá heo, phi hành gia, người mẹ) lấy dáng từ mô hình 3D của [Quaternius](https://quaternius.com), giấy phép CC0. Đường biên bản đồ lấy từ [Natural Earth](https://www.naturalearthdata.com), phạm vi công cộng.
+
+## Trang chúc sinh nhật (`sinh-nhat/`)
+
+Nhập tên, tuổi và lời chúc để có link riêng: drone xếp tên, thổi nến trên bánh kem, rồi pháo hoa. Nội dung chỉ nằm trong link, không lưu ở đâu cả. Mic (nếu người xem cho phép) chỉ dùng để nghe hơi thổi ngay trên máy họ.
+
+Nhạc: "Happy Birthday Music Box Loop" (`nhac-hop.mp3`) và "Happy Birthday to You Upbeat" (`nhac-vui.mp3`) của [SergeQuadrado](https://freesound.org/people/SergeQuadrado/) trên Freesound, giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), đã chỉnh âm lượng. Không dùng cho mục đích kiếm tiền.
