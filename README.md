@@ -30,3 +30,5 @@ Các bản thu sau dùng theo giấy phép ghi công (CC BY), đã cắt, ghép 
 - [Slightly Distant Firework by Natty23](https://freesound.org/s/579285/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [closePopsizzle july408.wav by atomwrath](https://freesound.org/s/56578/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [firework_explosion_fizz.wav by soundscalpel.com](https://freesound.org/s/110391/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+Hình drone người và vật (Thánh Gióng, trâu, dê, cá voi, cá heo, phi hành gia, người mẹ) lấy dáng từ mô hình 3D của [Quaternius](https://quaternius.com), giấy phép CC0. Đường biên bản đồ lấy từ [Natural Earth](https://www.naturalearthdata.com), phạm vi công cộng.
