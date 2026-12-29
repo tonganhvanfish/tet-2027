@@ -38,3 +38,11 @@ Hình drone người và vật (Thánh Gióng, trâu, dê, cá voi, cá heo, phi
 Nhập tên, tuổi và lời chúc để có link riêng: drone xếp tên, thổi nến trên bánh kem, rồi pháo hoa. Nội dung chỉ nằm trong link, không lưu ở đâu cả. Mic (nếu người xem cho phép) chỉ dùng để nghe hơi thổi ngay trên máy họ.
 
 Nhạc: "Happy Birthday Music Box Loop" (`nhac-hop.mp3`) và "Happy Birthday to You Upbeat" (`nhac-vui.mp3`) của [SergeQuadrado](https://freesound.org/people/SergeQuadrado/) trên Freesound, giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), đã chỉnh âm lượng. Không dùng cho mục đích kiếm tiền.
+
+## Bầu trời 250 (`drone-250/`)
+
+Màn drone và pháo hoa 5 phút, 10.250 drone, 21 hình, qua Texas, Philadelphia, Washington và Miami. Dựng theo cảm hứng từ các đêm diễn mừng 250 năm nước Mỹ tháng 7 năm 2026; không phải trang chính thức và không liên quan tới ban tổ chức.
+
+Nhạc (`nhac-250.mp3`) cắt nối từ bốn bản của [AudioCoffee](https://freesound.org/people/AudioCoffee/) trên Freesound, giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), đã chỉnh âm lượng: [Epic Cinematic Adventure](https://freesound.org/s/712643/), [Emotional Motivational Cinematic](https://freesound.org/s/728746/), [Cinematic Epic](https://freesound.org/s/725002/), [Epic Motivational Trailer](https://freesound.org/s/721945/). Không dùng cho mục đích kiếm tiền.
+
+Nguồn hình: tên lửa Saturn V, phi hành gia và tàu đổ bộ từ [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources); chân dung George Washington của Gilbert Stuart (NPG.2001.13) và mẫu máy bay Wright từ [Smithsonian Open Access](https://www.si.edu/openaccess) (CC0); cá heo của [Quaternius](https://quaternius.com) (CC0); bản đồ từ [Natural Earth](https://www.naturalearthdata.com). Các hình còn lại tự nặn.
