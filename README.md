@@ -41,16 +41,16 @@ Nhạc: "Happy Birthday Music Box Loop" (`nhac-hop.mp3`) và "Happy Birthday to 
 
 ## Bầu trời 250 (`drone-250/`)
 
-Màn drone và pháo hoa 5 phút, 10.250 drone, 21 hình, qua Texas, Philadelphia, Washington và Miami. Dựng theo cảm hứng từ các đêm diễn mừng 250 năm nước Mỹ tháng 7 năm 2026; không phải trang chính thức và không liên quan tới ban tổ chức.
+Màn drone và pháo hoa 6 phút, 10.250 drone, 36 hình, qua Texas, Philadelphia, Washington và Miami. Dựng theo cảm hứng từ các đêm diễn mừng 250 năm nước Mỹ tháng 7 năm 2026; không phải trang chính thức và không liên quan tới ban tổ chức.
 
-Nhạc (`nhac-250.mp3`) cắt nối từ bốn bản của [AudioCoffee](https://freesound.org/people/AudioCoffee/) trên Freesound, giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), đã chỉnh âm lượng: [Epic Cinematic Adventure](https://freesound.org/s/712643/), [Emotional Motivational Cinematic](https://freesound.org/s/728746/), [Cinematic Epic](https://freesound.org/s/725002/), [Epic Motivational Trailer](https://freesound.org/s/721945/). Không dùng cho mục đích kiếm tiền.
+Nhạc (`nhac-250.mp3`) cắt nối từ năm bản của [AudioCoffee](https://freesound.org/people/AudioCoffee/) trên Freesound, giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), đã chỉnh âm lượng: [Epic Cinematic Adventure](https://freesound.org/s/712643/), [Emotional Motivational Cinematic](https://freesound.org/s/728746/), [Cinematic Epic](https://freesound.org/s/725002/), [Born To Fly](https://freesound.org/s/710833/), [Epic Motivational Trailer](https://freesound.org/s/721945/). Không dùng cho mục đích kiếm tiền.
 
 Nguồn hình (đã tách nền, đổi màu và chuyển thành các điểm sáng):
 
 - Chú Sam: áp phích "I Want You" của James Montgomery Flagg, 1917, [Library of Congress](https://hdl.loc.gov/loc.pnp/ppmsc.03521), phạm vi công cộng ở Mỹ.
-- Đại bàng: [Haliaeetus leucocephalus in flight](https://commons.wikimedia.org/wiki/File:Haliaeetus_leucocephalus_in_flight_2cr.jpg), U.S. Army, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - Nữ thần Tự Do: [Statue of Liberty 7](https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_7.jpg), Elcobbola, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Tệp `hinh/liberty.bin` dùng cùng giấy phép này.
 - Chuông Tự Do: [Liberty Bell 2017a](https://commons.wikimedia.org/wiki/File:Liberty_Bell_2017a.jpg), William Zhang, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - Phi hành gia và tàu đổ bộ: ảnh Apollo 11 của NASA, AS11-40-5903 và AS11-40-5927. Tên lửa Saturn V: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources).
-- George Washington: tranh của Gilbert Stuart (NPG.2001.13); máy bay Wright: mẫu 3D; cả hai từ [Smithsonian Open Access](https://www.si.edu/openaccess) (CC0).
-- Cá heo: [Quaternius](https://quaternius.com) (CC0). Bản đồ: [Natural Earth](https://www.naturalearthdata.com). Các hình còn lại tự nặn.
+- George Washington: vẽ lại theo tranh của Gilbert Stuart (NPG.2001.13); máy bay Wright: mẫu 3D; cả hai từ [Smithsonian Open Access](https://www.si.edu/openaccess) (CC0).
+- Tàu con thoi: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources).
+- Cá heo, cá voi xanh, khủng long: mẫu 3D CC0 của [Quaternius](https://quaternius.com) và thư viện [free-low-poly-models](https://github.com/mintdotgg/free-low-poly-models). Bản đồ: [Natural Earth](https://www.naturalearthdata.com). Các hình còn lại tự vẽ.
